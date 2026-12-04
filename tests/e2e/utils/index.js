@@ -460,19 +460,22 @@ export async function handleGoCardlessPayment(page, options) {
 			await page.waitForTimeout(1000);
 		}
 
-		// Select bank
-		if ( await page.getByTestId('CONSENT_AUTHORISED_READ_REFUND_ACCOUNT_SANDBOX_BANK').first().isVisible() ) {
-			await page
-				.getByTestId('CONSENT_AUTHORISED_READ_REFUND_ACCOUNT_SANDBOX_BANK')
-				.first()
-				.click();
+		// Select bank. GoCardless has used both "..._SANDBOX_BANK" and "..._SANDBOX_PBB_BANK" as the test ID.
+		const sandboxBank = page
+			.locator(
+				'[data-testid^="CONSENT_AUTHORISED_READ_REFUND_ACCOUNT_SANDBOX"]'
+			)
+			.first();
+		if ( await sandboxBank.isVisible() ) {
+			await sandboxBank.click();
 		} else {
-			await page.getByRole('button', { name: 'Change' }).last().waitFor();
-			await page.getByRole('button', { name: 'Change' }).last().click();
-			await page
-				.getByTestId('CONSENT_AUTHORISED_READ_REFUND_ACCOUNT_SANDBOX_BANK')
-				.first()
-				.click();
+			// The bank picker opens from "Choose bank" (no bank selected yet) or "Change" (bank preselected).
+			const bankPickerButton = page
+				.getByRole('button', { name: /^(Choose bank|Change)$/ })
+				.last();
+			await bankPickerButton.waitFor();
+			await bankPickerButton.click();
+			await sandboxBank.click();
 		}
 
 		await page.getByRole('button', { name: 'Change' }).last().waitFor();
