@@ -1001,12 +1001,18 @@ export async function completePreOrder(page, orderId) {
 /**
  * Process refund.
  *
- * @param {Page}   page   Playwright page object.
- * @param {string} amount refund amount.
+ * @param {Page}   page     Playwright page object.
+ * @param {string} amount   refund amount.
+ * @param {number} quantity Line item quantity to refund. Pass 0 to refund by amount only.
  */
-export async function processRefund(page, amount) {
+export async function processRefund(page, amount, quantity = 1) {
 	await page.locator('.refund-items').click();
-	await page.locator('.refund_order_item_qty').last().fill('1');
+	if (quantity > 0) {
+		await page
+			.locator('.refund_order_item_qty')
+			.last()
+			.fill(String(quantity));
+	}
 	if (await page.locator('#refund_amount').isEditable()) {
 		await page.locator('#refund_amount').fill('');
 	}
