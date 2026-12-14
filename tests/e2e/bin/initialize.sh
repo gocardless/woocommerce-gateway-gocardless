@@ -10,6 +10,9 @@ wp-env run tests-cli wp rewrite structure '/%postname%/' --hard
 wp-env run tests-cli wp theme activate storefront
 wp-env run tests-cli wp option update storefront_nux_dismissed 1
 
+# Make sure the Email Log plugin is active. The email tests read its log page.
+wp-env run tests-cli wp plugin activate email-log
+
 # Activate and setup WooCommerce.
 wp-env run tests-cli wp wc tool run install_pages --user=1
 

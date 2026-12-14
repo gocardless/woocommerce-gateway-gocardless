@@ -314,9 +314,9 @@ function test_wc_gocardless_simulate_billing_request_fulfilled_webhook() {
 				"description": "This billing request has been fulfilled, and the resources have been created."
 			},
 			"links": {
-				"billing_request": "BILLING_REQUEST_ID"
+				"billing_request": "BILLING_REQUEST_ID",
 				"mandate_request_mandate": "MANDATE_ID",
-				"payment_request_payment": "PAYMENT_ID",
+				"payment_request_payment": "PAYMENT_ID"
 			},
 			"resource_metadata": {
 				"order_id": "ORDER_ID"
