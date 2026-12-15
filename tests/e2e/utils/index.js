@@ -416,6 +416,21 @@ export async function placePayToOrder(page, options) {
 }
 
 /**
+ * Wait for the redirect to the GoCardless hosted payment page to finish.
+ *
+ * Call this after placing an order, before any check on the GoCardless page
+ * or any new navigation. Otherwise the checkout redirect can abort the next
+ * page.goto() call, or a "not visible" check can pass before the page loads.
+ *
+ * @param {Page} page Playwright page object
+ */
+export async function waitForGoCardlessPage(page) {
+	await page.waitForURL('https://pay-sandbox.gocardless.com/**');
+	await page.waitForLoadState('networkidle');
+	await page.getByTestId('loading-spinner').waitFor({ state: 'detached' });
+}
+
+/**
  * Handle GoCardless payment.
  *
  * @param {Page}   page    Playwright page object
