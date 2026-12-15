@@ -20,6 +20,7 @@ const {
 	saveSettings,
 	clearCart,
 	isBillingRequestFulfilled,
+	waitForGoCardlessPage,
 } = require('../utils');
 const { products, customer } = require('../config');
 
@@ -60,6 +61,7 @@ test.describe('Pay by Bank (formerly IBP) Tests', () => {
 		await goToCheckout(page, true);
 		await fillBillingDetails(page, customer.billing, true);
 		await blockPlaceOrder(page);
+		await waitForGoCardlessPage(page);
 		// Make sure Pay by Bank is not available for USA.
 		await expect(
 			page.getByText(/Make a one-off|One-off payment/).first()
@@ -129,6 +131,7 @@ test.describe('Pay by Bank (formerly IBP) Tests', () => {
 			true
 		);
 		await blockPlaceOrder(page);
+		await waitForGoCardlessPage(page);
 
 		// Make sure Pay by Bank is not available.
 		await expect(

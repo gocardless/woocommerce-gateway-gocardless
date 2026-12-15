@@ -416,6 +416,21 @@ export async function placePayToOrder(page, options) {
 }
 
 /**
+ * Wait for the redirect to the GoCardless hosted payment page to finish.
+ *
+ * Call this after placing an order, before any check on the GoCardless page
+ * or any new navigation. Otherwise the checkout redirect can abort the next
+ * page.goto() call, or a "not visible" check can pass before the page loads.
+ *
+ * @param {Page} page Playwright page object
+ */
+export async function waitForGoCardlessPage(page) {
+	await page.waitForURL('https://pay-sandbox.gocardless.com/**');
+	await page.waitForLoadState('networkidle');
+	await page.getByTestId('loading-spinner').waitFor({ state: 'detached' });
+}
+
+/**
  * Handle GoCardless payment.
  *
  * @param {Page}   page    Playwright page object
@@ -460,19 +475,22 @@ export async function handleGoCardlessPayment(page, options) {
 			await page.waitForTimeout(1000);
 		}
 
-		// Select bank
-		if ( await page.getByTestId('CONSENT_AUTHORISED_READ_REFUND_ACCOUNT_SANDBOX_BANK').first().isVisible() ) {
-			await page
-				.getByTestId('CONSENT_AUTHORISED_READ_REFUND_ACCOUNT_SANDBOX_BANK')
-				.first()
-				.click();
+		// Select bank. GoCardless has used both "..._SANDBOX_BANK" and "..._SANDBOX_PBB_BANK" as the test ID.
+		const sandboxBank = page
+			.locator(
+				'[data-testid^="CONSENT_AUTHORISED_READ_REFUND_ACCOUNT_SANDBOX"]'
+			)
+			.first();
+		if ( await sandboxBank.isVisible() ) {
+			await sandboxBank.click();
 		} else {
-			await page.getByRole('button', { name: 'Change' }).last().waitFor();
-			await page.getByRole('button', { name: 'Change' }).last().click();
-			await page
-				.getByTestId('CONSENT_AUTHORISED_READ_REFUND_ACCOUNT_SANDBOX_BANK')
-				.first()
-				.click();
+			// The bank picker opens from "Choose bank" (no bank selected yet) or "Change" (bank preselected).
+			const bankPickerButton = page
+				.getByRole('button', { name: /^(Choose bank|Change)$/ })
+				.last();
+			await bankPickerButton.waitFor();
+			await bankPickerButton.click();
+			await sandboxBank.click();
 		}
 
 		await page.getByRole('button', { name: 'Change' }).last().waitFor();
@@ -998,12 +1016,18 @@ export async function completePreOrder(page, orderId) {
 /**
  * Process refund.
  *
- * @param {Page}   page   Playwright page object.
- * @param {string} amount refund amount.
+ * @param {Page}   page     Playwright page object.
+ * @param {string} amount   refund amount.
+ * @param {number} quantity Line item quantity to refund. Pass 0 to refund by amount only.
  */
-export async function processRefund(page, amount) {
+export async function processRefund(page, amount, quantity = 1) {
 	await page.locator('.refund-items').click();
-	await page.locator('.refund_order_item_qty').last().fill('1');
+	if (quantity > 0) {
+		await page
+			.locator('.refund_order_item_qty')
+			.last()
+			.fill(String(quantity));
+	}
 	if (await page.locator('#refund_amount').isEditable()) {
 		await page.locator('#refund_amount').fill('');
 	}

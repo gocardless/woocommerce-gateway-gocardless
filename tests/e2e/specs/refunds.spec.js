@@ -85,7 +85,7 @@ test.describe('Refunds Tests', () => {
 		// Refund.
 		adminPage.on('dialog', (dialog) => dialog.accept());
 		await adminPage.goto(`/wp-admin/post.php?post=${orderId}&action=edit`);
-		await processRefund(adminPage, '1.00');
+		await processRefund(adminPage, '1.00', 0);
 		await expect(
 			adminPage
 				.locator('#woocommerce-order-notes ul.order_notes li', {
@@ -95,7 +95,7 @@ test.describe('Refunds Tests', () => {
 		).toBeVisible();
 
 		await adminPage.goto(`/wp-admin/post.php?post=${orderId}&action=edit`);
-		await processRefund(adminPage, '2.00');
+		await processRefund(adminPage, '2.00', 0);
 		await expect(
 			adminPage
 				.locator('#woocommerce-order-notes ul.order_notes li', {

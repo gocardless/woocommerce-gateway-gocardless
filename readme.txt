@@ -1,8 +1,8 @@
 === GoCardless for WooCommerce ===
 Contributors: gocardless, woocommerce, automattic
 Tags:         gocardless, woocommerce, direct debit, pay by bank, payto
-Tested up to: 7.1
-Stable tag:   3.0.4
+Tested up to: 7.2
+Stable tag:   3.0.5
 License:      GPL-3.0-or-later
 License URI:  https://spdx.org/licenses/GPL-3.0-or-later.html
 
@@ -139,6 +139,13 @@ Yes, it uses [GoCardless](https://gocardless.com/) ([privacy policy](https://goc
 3. GoCardless settings screen showing a store connected to ad configured with GoCardless to use the ACH direct debit scheme.
 
 == Changelog ==
+
+= 3.0.5 - 2026-12-15 =
+* Dev - Bump WooCommerce "tested up to" version 11.4.
+* Dev - Bump WooCommerce minimum supported version to 11.2.
+* Dev - Bump WordPress "Tested up to" version 7.2.
+* Dev - Bump WordPress minimum supported version to 7.0.
+* Dev - Update npm dependencies to fix Dependabot security alerts.
 
 = 3.0.4 - 2026-11-04 =
 * Dev - Bump WooCommerce "tested up to" version 11.3.
