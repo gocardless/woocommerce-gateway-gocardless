@@ -1,5 +1,12 @@
 *** GoCardless for WooCommerce Changelog ***
 
+2026-12-15 - version 3.0.5
+* Dev - Bump WooCommerce "tested up to" version 11.4.
+* Dev - Bump WooCommerce minimum supported version to 11.2.
+* Dev - Bump WordPress "Tested up to" version 7.2.
+* Dev - Bump WordPress minimum supported version to 7.0.
+* Dev - Update npm dependencies to fix Dependabot security alerts.
+
 2026-11-04 - version 3.0.4
 * Dev - Bump WooCommerce "tested up to" version 11.3.
 * Dev - Bump WooCommerce minimum supported version to 11.1.
